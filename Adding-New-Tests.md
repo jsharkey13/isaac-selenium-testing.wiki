@@ -8,10 +8,10 @@ Tests are all functions which return the boolean values `True` or `False` indica
 * `GUERRILLAMAIL` is the URL of the temporary email service (usually the excellent [GuerrillaMail](https://www.guerrillamail.com)).
 * `WAIT_DUR` is a constant used to keep track of how long to wait for JavaScript execution and page loading after the DOM is fully loaded. Selenium's WebDriver waits only for the DOM, and has a hard time dealing with asynchronous JavaScript execution. Tests usually `time.sleep(WAIT_DUR)` after things that need waiting for. Explicit waits can also be used, and are more robust. `WAIT_DUR` can be set to a much larger value for testing on headless systems.
 
-Tests are declared in the format:
+Tests are declared in the format (noting that the `**kwargs` is required):
 ```python
 @TestWithDependency("TEST_NAME", ["DEPENDENCY_1_NAME", "DEPENDENCY_2_NAME"])
-def test_name(driver, Users, ISAAC_WEB, WAIT_DUR):
+def test_name(driver, Users, ISAAC_WEB, WAIT_DUR, **kwargs):
     """This is an example.
 
        ...
@@ -27,7 +27,7 @@ Even better, the expected route is to return `True` and exceptions are used if t
 
 ```python
 @TestWithDependency("TEST_NAME", ["DEPENDENCY_1_NAME", "DEPENDENCY_2_NAME"])
-def test_name(driver, Users, ISAAC_WEB, WAIT_DUR):
+def test_name(driver, Users, ISAAC_WEB, WAIT_DUR, **kwargs):
     """This is an example.
 
        ...
